@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+body{
+    background: #010e33;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+input{
+    padding: 10px;
+    width: 200px;
+}
+
+button{
+    padding: 8px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+#list div{
+    background: #1c2541;
+    margin: 10px auto;
+    padding: 10px;
+    width: 350px;
+    border-radius: 8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>To Do List</h1>
+
+<input type="text" id="task">
+<button onclick="addTask()">Add</button>
+
+<div id="list"></div>
+
+<script>
+
+function addTask(){
+
+    let task = document.getElementById("task").value;
+
+    let div = document.createElement("div");
+
+    div.innerHTML = 
+    `
+        <span>${task}</span>
+
+        <button onclick="editTask(this)">
+        Edit
+        </button>
+
+        <button onclick="this.parentElement.remove()">
+        Delete
+        </button>
+    `;
+
+    document.getElementById("list").appendChild(div);
+
+    document.getElementById("task").value = "";
+
+}
+
+function editTask(btn){
+
+    let span = btn.parentElement.querySelector("span");
+
+    let newTask = prompt("Edit task", span.innerText);
+
+    span.innerText = newTask;
+
+}
+
+</script>
+
+</body>
+</html>

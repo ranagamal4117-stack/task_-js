@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+body{
+    background: #0b132b;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+table{
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: collapse;
+}
+
+th , td{
+    border: 1px solid white;
+    padding: 12px;
+}
+
+th{
+    background: #1c2541;
+}
+
+tr:nth-child(even){
+    background: #3a506b;
+}
+
+button{
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📋 Table Generator</h1>
+
+<button onclick="createTable()">
+Generate Table
+</button>
+
+<div id="tableBox"></div>
+
+<script>
+
+function createTable(){
+
+    let data = [
+
+        ["1","Rana","Developer","Active"],
+        ["2","Arwa","Designer","Pending"],
+        ["3","Sara","Manager","Inactive"]
+
+    ];
+
+    let table = document.createElement("table");
+
+    let header = document.createElement("tr");
+
+    header.innerHTML = `
+        <th>ID</th>
+        <th>Name</th>
+        <th>Job</th>
+        <th>Status</th>
+    `;
+
+    table.appendChild(header);
+
+    data.forEach(function(rowData){
+
+        let row = document.createElement("tr");
+
+        rowData.forEach(function(cellData){
+
+            let cell = document.createElement("td");
+
+            cell.innerText = cellData;
+
+            row.appendChild(cell);
+
+        });
+
+        table.appendChild(row);
+
+    });
+
+    let box = document.getElementById("tableBox");
+
+    box.innerHTML = "";
+
+    box.appendChild(table);
+
+}
+
+</script>
+
+</body>
+</html>

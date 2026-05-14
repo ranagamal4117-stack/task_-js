@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+body{
+    background: #0b132b;
+    font-family: Arial;
+    text-align: center;
+    color: white;
+}
+
+button{
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 20px;
+}
+
+#palette{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.colorBox{
+    width: 150px;
+    height: 150px;
+    border-radius: 10px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    font-weight: bold;
+    color: black;
+    padding-bottom: 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🎨 Color Palette Generator</h1>
+
+<button onclick="generateColors()">
+Generate Colors
+</button>
+
+<div id="palette"></div>
+
+<script>
+
+function randomColor(){
+
+    let letters = "0123456789ABCDEF";
+
+    let color = "#";
+
+    for(let i = 0; i < 6; i++){
+
+        color += letters[Math.floor(Math.random() * 16)];
+
+    }
+
+    return color;
+}
+
+function generateColors(){
+
+    let palette = document.getElementById("palette");
+
+    palette.innerHTML = "";
+
+    for(let i = 0; i < 5; i++){
+
+        let color = randomColor();
+
+        let div = document.createElement("div");
+
+        div.className = "colorBox";
+
+        div.style.background = color;
+
+        div.innerHTML = color;
+
+        div.onclick = function(){
+
+            navigator.clipboard.writeText(color);
+
+            alert("Copied: " + color);
+
+        };
+
+        palette.appendChild(div);
+
+    }
+
+}
+
+generateColors();
+
+</script>
+
+</body>
+</html>
